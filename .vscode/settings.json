@@ -1,0 +1,36 @@
+{
+  // Your existing popup & suggestion blocks
+  "editor.quickSuggestions": {
+    "other": "off",
+    "comments": "off",
+    "strings": "off"
+  },
+  "editor.suggestOnTriggerCharacters": false,
+  "editor.wordBasedSuggestions": "off",
+  "editor.parameterHints.enabled": false,
+  "editor.hover.enabled": false,
+  "editor.inlineSuggest.enabled": false,
+  "editor.acceptSuggestionOnEnter": "off",
+  "editor.tabCompletion": "off",
+  "editor.snippetSuggestions": "none",
+  "editor.lightbulb.enabled": "off",
+
+  // Disable all remaining line highlights, hints, and error squiggles
+  "editor.inlayHints.enabled": "off",
+  "editor.codeLens": false,
+  "editor.renderLineHighlight": "none",
+  "editor.occurrencesHighlight": "off",
+  "editor.selectionHighlight": false,
+  "editor.matchBrackets": "never",
+  "editor.guides.indentation": false,
+  "editor.guides.bracketPairs": false,
+  "editor.links": false,
+  "editor.colorDecorators": false,
+  "problems.visibility": false,
+
+  // Clean up the left margin & minimap inside the editor
+  "editor.minimap.enabled": false,
+  "editor.lineNumbers": "off",
+  "editor.glyphMargin": false,
+  "editor.folding": false
+}
