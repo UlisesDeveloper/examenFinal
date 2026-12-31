@@ -58,21 +58,78 @@ Apartado adicional para subir nota: intenta conseguir una complejidad temporal O
 pair<int,int> comprimir(vector<int>& v){
     pair<int, int> res;
     bool newcombo = false;
+    bool condition =true;
     vector<pair<int, int>> combos;
     for(int i = 0; i < v.size(); i++){
         //basically i should compare with the next element always if the next is the same start a counter indifinetely
         //like i should provably have a separate vector pair to do this with the number that is being repeated and the repetitions i reckon
         //also i am pretty darn sure if i have sumn like 44414444 it only counts the biggest one not the combo as if the 1 didn't exist
 
-        if(i < size() - 1){//es decir si 1234
-            if (v[i] == v[i + 1]){
-                newcombo = false;
-                i++;
+        
+        if (i < v.size() -1 && v[i] == v[i + 1]){
+            int j=i+1;//11234
+            combos.push_back({v[i], 1}); //con el .back() puedo modificar el contador
+            condition=true;
+            while(condition){
+                //j va uno adelantado y va comprobando
+                if(j == v.size() || v[j] != v[i]){
+                    condition=false;
+                    break; //sale del while este
+                } 
+                //tipo ya se ha comprobado que el actual es parte del combo
+                combos.back().second++;
+                j++
             }
-        }  
-        if(v[i] == v[i - 1]){
-            i++;
+            i=j- 1 ; //el -1 porque va a haber un i++ despues del bucle     
+        }
+        
+    }
+
+    //cargamos como highest compression el pos 0 y vemos
+    if(combos.size() == 0){
+        res = {-1,-1}; //esto es que no se ha comprimido nada
+    } else {
+        res={combos.front()};
+        //ya se habra llenado vector, lo recorremos para ver si tiene algo interesate
+        for(auto it = combos.begin() + 1; it!= combos.end(); it++){
+            if((*it).second > res.second){
+                res = *(it);
+            }       
         }
     }
+    
+    return res;
+
+}
+
+
+
+//error de haberlo hecho tal cual con contenedor auxiliar aparte que se requiere comprimir el original tal cual
+//shit forgot about that
+pair<int,int> comprimir2(vector<int>& v){
+    pair<int, int> res; //we keep the highest one here for usre
+    
+    //podemos empezar con que tal cual como se asume que hay algo que el primer elemento porque hay almenos uno es el mayor
+    res = {v.front(), 1};
+    pair<int,int> currCombo; //we use ts one just to not overwrite the answer and then later when going to the next one checking if it's higher than the res
+    for(int i = 0; i < v.size(); i++){
+        if (i < v.size() -1 && v[i] == v[i + 1]){ //aqui tengo que empezar
+            int j=i+1;//11234
+            currCombo = {v[i] , 1};
+            while(j < v.size() && v[j] == v[i]){
+                currCombo.second++;
+                v.erase(next(v.begin(), j)); //basicamente devuelve iterador con avanzado en j posiciones que es el que queremos borrar
+                //en si no queremos avanzar porque el j ahora debe ser comparado de nuevo al ser borrado
+            }
+            i=j- 1 ; //el -1 porque va a haber un i++ despues del bucle     
+        
+            //una vez terminado currCombo podemos comprobar si reemplazar el res
+            if(res.second < currCombo.second){
+                res = currCombo;
+            }
+        }
+       
+    }
+    return res;
 
 }
